@@ -63,7 +63,9 @@ nav .links a:hover{color:var(--red)}
 @media(max-width:860px){.hero{padding-top:118px}.hero-grid{grid-template-columns:1fr}.hero-fig{max-width:440px}.hero-fig .block{inset:18px -14px -18px 18px}.hero-fig .caption{margin-top:38px}}
 
 .rule{border:0;border-top:1px solid var(--ink);margin:0}
-.asterisk{color:var(--red);font-family:var(--serif);font-size:28px;line-height:1}
+/* inline SVG marks, so no glyph falls back to a colour emoji on iOS */
+.ast-mark{width:.66em;height:.66em;display:inline-block;vertical-align:-.04em;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;flex:none}
+.ext-arrow{width:.84em;height:.84em;display:inline-block;vertical-align:-.08em;margin-left:.3em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 section{padding:clamp(70px,10vw,140px) 0}
 .sec-head{margin-bottom:clamp(36px,6vw,64px)}
@@ -243,7 +245,8 @@ section{padding:clamp(70px,10vw,140px) 0}
 .flagship-plates .offset figure{aspect-ratio:4/5;border:10px solid var(--paper)}
 .guest-marquee{font-family:var(--serif);font-size:clamp(26px,4vw,46px);line-height:1.28;margin-top:34px}
 .guest-marquee em{font-style:italic;color:var(--red)}
-.guest-marquee .ast{color:var(--red);font-size:.62em;vertical-align:.35em;padding:0 .18em}
+.guest-marquee .ast{color:var(--red);display:inline-block;padding:0 .2em;vertical-align:.16em}
+.guest-marquee .ast .ast-mark{width:.5em;height:.5em;vertical-align:0}
 @media(max-width:900px){.flagship-grid{grid-template-columns:1fr}.flagship-hero figure{aspect-ratio:4/3}.date-block{bottom:-26px}}
 @media(max-width:560px){.date-block{left:12px;padding:18px 20px 16px}.date-block p{font-size:9px;letter-spacing:.14em}}
 
@@ -322,7 +325,8 @@ section{padding:clamp(70px,10vw,140px) 0}
 
 /* closing, oxblood field */
 .closing{background:var(--red-deep);color:var(--paper);padding:clamp(76px,11vw,150px) 0 clamp(64px,9vw,110px);position:relative;overflow:hidden}
-.closing .ghost{position:absolute;right:-.04em;bottom:-.32em;font-family:var(--serif);font-style:italic;font-size:clamp(180px,30vw,430px);line-height:1;color:rgba(242,234,217,.09);pointer-events:none}
+.closing .ghost{position:absolute;right:-3vw;bottom:-5vw;width:clamp(190px,30vw,420px);height:auto;color:rgba(242,234,217,.1);pointer-events:none}
+.closing .ghost-mark{fill:none;stroke:currentColor;stroke-width:.95;stroke-linecap:round}
 .closing .label{color:#e8b7a0}
 .closing-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(40px,7vw,100px);align-items:start;position:relative}
 .closing .big{font-family:var(--serif);font-weight:400;font-size:clamp(46px,7.6vw,112px);line-height:.98;margin-top:24px}
@@ -349,6 +353,7 @@ section{padding:clamp(70px,10vw,140px) 0}
 .contact-block p{font-family:var(--italic);font-size:20px;color:#f0e4cf}
 .signoff{font-family:var(--italic);font-style:italic;font-size:30px;margin-top:48px;position:relative}
 .signoff span{color:#e8b7a0}
+.signoff .ast-mark{width:.6em;height:.6em;margin-left:.06em;vertical-align:-.02em}
 @media(max-width:900px){.closing-grid{grid-template-columns:1fr}.closing-fig{max-width:420px}.contact-block{grid-template-columns:1fr}.contact-block div+div{border-left:0;border-top:1px solid rgba(242,234,217,.22);padding-left:0}}
 
 /* colophon / sources */
@@ -542,15 +547,15 @@ footer a:hover{color:var(--red)}
       </div>
       <div class="feed"><span class="label">Posts from the house account, @rohitgandhirahulkhanna</span>
         <div class="feed-grid">
-          <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/p/DZDCVSaIK__/embed/" title="Bhumi Pednekar in the Nocturne Etoile jacket for Grazia on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/p/DZDCVSaIK__/" target="_blank" rel="noopener"><span>Bhumi Pednekar · Grazia</span><span>Instagram ↗</span></a></div>
-          <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/reel/DR4tKA5ExVC/embed/" title="Ahaan Pandey at GQ Men of the Year on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/reel/DR4tKA5ExVC/" target="_blank" rel="noopener"><span>Ahaan Pandey · GQ</span><span>Instagram ↗</span></a></div>
-          <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/p/DLDMfUUNzqY/embed/" title="Ibrahim Ali Khan in a classic tuxedo at the Kilian Paris launch on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/p/DLDMfUUNzqY/" target="_blank" rel="noopener"><span>Ibrahim Ali Khan · Kilian</span><span>Instagram ↗</span></a></div>
+          <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/p/DZDCVSaIK__/embed/" title="Bhumi Pednekar in the Nocturne Etoile jacket for Grazia on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/p/DZDCVSaIK__/" target="_blank" rel="noopener"><span>Bhumi Pednekar · Grazia</span><span>Instagram<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></span></a></div>
+          <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/reel/DR4tKA5ExVC/embed/" title="Ahaan Pandey at GQ Men of the Year on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/reel/DR4tKA5ExVC/" target="_blank" rel="noopener"><span>Ahaan Pandey · GQ</span><span>Instagram<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></span></a></div>
+          <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/p/DLDMfUUNzqY/embed/" title="Ibrahim Ali Khan in a classic tuxedo at the Kilian Paris launch on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/p/DLDMfUUNzqY/" target="_blank" rel="noopener"><span>Ibrahim Ali Khan · Kilian</span><span>Instagram<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></span></a></div>
         </div>
         <div class="feed-links">
-          <a href="https://www.grazia.co.in/people/bhumi-satish-pednekar-beyond-the-noise-15699.html" target="_blank" rel="noopener">Bhumi in Grazia, “Beyond The Noise” ↗</a>
-          <a href="https://www.instagram.com/reel/DLDYWjJT6LF/" target="_blank" rel="noopener">Ibrahim at Kilian, the reel ↗</a>
-          <a href="https://www.esquireindia.co.in/entertainment/the-interview/vijay-varma-serves-style" target="_blank" rel="noopener">Vijay Varma in Esquire India ↗</a>
-          <a href="https://www.news18.com/lifestyle/jacqueline-fernandez-is-the-ultimate-showstopper-in-a-sparkling-high-slit-gown-ws-l-9550998.html" target="_blank" rel="noopener">Jacqueline as showstopper, News18 ↗</a>
+          <a href="https://www.grazia.co.in/people/bhumi-satish-pednekar-beyond-the-noise-15699.html" target="_blank" rel="noopener">Bhumi in Grazia, “Beyond The Noise”<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></a>
+          <a href="https://www.instagram.com/reel/DLDYWjJT6LF/" target="_blank" rel="noopener">Ibrahim at Kilian, the reel<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></a>
+          <a href="https://www.esquireindia.co.in/entertainment/the-interview/vijay-varma-serves-style" target="_blank" rel="noopener">Vijay Varma in Esquire India<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></a>
+          <a href="https://www.news18.com/lifestyle/jacqueline-fernandez-is-the-ultimate-showstopper-in-a-sparkling-high-slit-gown-ws-l-9550998.html" target="_blank" rel="noopener">Jacqueline as showstopper, News18<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></a>
         </div>
       </div>
       <div class="coverage">
@@ -614,9 +619,9 @@ footer a:hover{color:var(--red)}
         <div>
           <div class="what-i-did" style="margin-top:0"><span class="label">What I did</span><p>Campaign and launch support, creative direction, coordinating with talent and guests, and the content and coverage work after the launch.</p></div>
           <div class="feed-links">
-            <a href="https://elle.in/fashion/inside-rohit-gandhi-rahul-khannas-abyssal-11102891" target="_blank" rel="noopener">ELLE India on Abyssal ↗</a>
-            <a href="https://luxe.outlookindia.com/fashion-beauty/couture/rohit-gandhi-rahul-khanna-take-couture-into-the-oceans-depths" target="_blank" rel="noopener">Outlook Luxe on the collection ↗</a>
-            <a href="https://www.instagram.com/p/DVOh04Bk73D/" target="_blank" rel="noopener">Abyssal on the house feed ↗</a>
+            <a href="https://elle.in/fashion/inside-rohit-gandhi-rahul-khannas-abyssal-11102891" target="_blank" rel="noopener">ELLE India on Abyssal<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></a>
+            <a href="https://luxe.outlookindia.com/fashion-beauty/couture/rohit-gandhi-rahul-khanna-take-couture-into-the-oceans-depths" target="_blank" rel="noopener">Outlook Luxe on the collection<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></a>
+            <a href="https://www.instagram.com/p/DVOh04Bk73D/" target="_blank" rel="noopener">Abyssal on the house feed<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></a>
           </div>
         </div>
       </div>
@@ -647,12 +652,12 @@ footer a:hover{color:var(--red)}
           <p class="first">On 20 August 2025, Rohit Gandhi + Rahul Khanna opened their Mumbai flagship on Juhu Road. It's an exclusive menswear store, with black marble and concrete, the Autumn/Winter 2025 collection and the festive edit on the rails, and tuxedos suspended from the ceiling.</p>
           <p>Most guests wore black. Kajol wore royal blue, which is why her photo is the one everyone remembers. Raveena Tandon was in a fringed jacket, and Sonakshi Sinha and Zaheer Iqbal came together. My work on a night like this is mostly behind the scenes, coordinating with guests and talent, answering calls and sorting out who needs what, and then following up on coverage over the next few days.</p>
           <blockquote class="pull">“An evening of refined style and familiar star power.”<cite>Rediff, on the opening</cite></blockquote>
-          <p class="guest-marquee">Kajol <span class="ast">✳</span> Raveena Tandon <span class="ast">✳</span> <em>Sonakshi Sinha &amp; Zaheer Iqbal</em> <span class="ast">✳</span> Vijay Varma <span class="ast">✳</span> Sophie Choudry <span class="ast">✳</span> <em>Ahan Shetty</em></p>
+          <p class="guest-marquee">Kajol <span class="ast"><svg class="ast-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7"/></svg></span> Raveena Tandon <span class="ast"><svg class="ast-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7"/></svg></span> <em>Sonakshi Sinha &amp; Zaheer Iqbal</em> <span class="ast"><svg class="ast-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7"/></svg></span> Vijay Varma <span class="ast"><svg class="ast-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7"/></svg></span> Sophie Choudry <span class="ast"><svg class="ast-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7"/></svg></span> <em>Ahan Shetty</em></p>
           <div class="what-i-did"><span class="label">What I did</span><p>PR and marketing work around the opening with the RGRK team, covering guest and talent coordination on the night and content and coverage follow ups after.</p></div>
           <div class="feed-links">
-            <a href="https://www.rediff.com/getahead/report/what-were-kritika-kajol-sonakshi-celebrating/20250821.htm" target="_blank" rel="noopener">Rediff on the opening ↗</a>
-            <a href="https://www.localsamosa.com/news/rohit-gandhi-and-rahul-khanna-store-in-mumbai-9743148" target="_blank" rel="noopener">Local Samosa, inside the store ↗</a>
-            <a href="https://www.instagram.com/p/DNyOvPVZsTW/" target="_blank" rel="noopener">Raveena at the launch, on Instagram ↗</a>
+            <a href="https://www.rediff.com/getahead/report/what-were-kritika-kajol-sonakshi-celebrating/20250821.htm" target="_blank" rel="noopener">Rediff on the opening<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></a>
+            <a href="https://www.localsamosa.com/news/rohit-gandhi-and-rahul-khanna-store-in-mumbai-9743148" target="_blank" rel="noopener">Local Samosa, inside the store<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></a>
+            <a href="https://www.instagram.com/p/DNyOvPVZsTW/" target="_blank" rel="noopener">Raveena at the launch, on Instagram<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></a>
           </div>
         </div>
       </div>
@@ -680,8 +685,8 @@ footer a:hover{color:var(--red)}
           <p class="guest-line"><b>Also there</b>Regina Cassandra · Rohit Khandelwal · Avantika Mishra · Parvathy Nair · Nyra Banerjee · Ekta Rathod · Akshara Gowda · Viraj Ashwin · Sai Ronak · Rashi Singh</p>
           <div class="what-i-did"><span class="label">What I did</span><p>PR and marketing work around the showcase with the RGRK team, covering guest and talent coordination and the content and coverage that followed, including The Hindu and Tribune India.</p></div>
           <div class="feed-links">
-            <a href="https://www.thehindu.com/life-and-style/fashion/rohit-gandhi-rahul-khanna-present-astride-at-the-deccan-derby-2025/article70142537.ece" target="_blank" rel="noopener">The Hindu on Astride ↗</a>
-            <a href="https://www.tribuneindia.com/news/business/malaika-arora-walks-at-race2win-foundations-deccan-derby-2025-for-rohit-gandhi-rahul-khanna/" target="_blank" rel="noopener">Tribune India on the night ↗</a>
+            <a href="https://www.thehindu.com/life-and-style/fashion/rohit-gandhi-rahul-khanna-present-astride-at-the-deccan-derby-2025/article70142537.ece" target="_blank" rel="noopener">The Hindu on Astride<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></a>
+            <a href="https://www.tribuneindia.com/news/business/malaika-arora-walks-at-race2win-foundations-deccan-derby-2025-for-rohit-gandhi-rahul-khanna/" target="_blank" rel="noopener">Tribune India on the night<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></a>
           </div>
         </div>
       </div>
@@ -697,8 +702,8 @@ footer a:hover{color:var(--red)}
           <p>Kajol, Sophie Choudry, Shalini Passi, Babil Khan and Zayed Khan were among the guests. From my side, evenings like this mean guest lists, coordinating with talent teams, planning content in advance, and collecting coverage over the following days.</p>
           <div class="what-i-did"><span class="label">What I did</span><p>PR and marketing work around the presentation with the RGRK team, doing coordination, content and coverage, the same as I did for the house's other shows and launches.</p></div>
           <div class="feed-links">
-            <a href="https://blog.galerieslafayette.in/2026/09/04/rohit-gandhi-rahul-khannas-noir-botanica-cast-its-spell-on-mumbai/" target="_blank" rel="noopener">Galeries Lafayette on the night ↗</a>
-            <a href="https://www.instagram.com/p/DcyNAEzimq0/" target="_blank" rel="noopener">The presentation on Instagram ↗</a>
+            <a href="https://blog.galerieslafayette.in/2026/09/04/rohit-gandhi-rahul-khannas-noir-botanica-cast-its-spell-on-mumbai/" target="_blank" rel="noopener">Galeries Lafayette on the night<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></a>
+            <a href="https://www.instagram.com/p/DcyNAEzimq0/" target="_blank" rel="noopener">The presentation on Instagram<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></a>
           </div>
         </div>
         <div class="plates">
@@ -724,8 +729,8 @@ footer a:hover{color:var(--red)}
             <p style="margin-top:28px">There were partners involved too, with jewellery from Mahesh Notandass and Vandals, Volvo, and MAC doing makeup. Making sure everyone was credited correctly was part of the job.</p>
             <p>My work around it was the usual mix: fittings and coordination in the days before, guest and talent liaison on the night, and content and coverage afterwards so the evening got written about properly.</p>
             <div class="feed-links">
-              <a href="https://www.tribuneindia.com/news/entertainment/designers-rohit-gandhi-rahul-khanna-bring-noir-botanica-to-mumbai/amp" target="_blank" rel="noopener">Tribune India on Noir Botanica ↗</a>
-              <a href="https://www.styleessentials.in/post/rohit-gandhi-rahul-khanna-noir-botanica-galeries-lafayette" target="_blank" rel="noopener">Style Essentials on the night ↗</a>
+              <a href="https://www.tribuneindia.com/news/entertainment/designers-rohit-gandhi-rahul-khanna-bring-noir-botanica-to-mumbai/amp" target="_blank" rel="noopener">Tribune India on Noir Botanica<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></a>
+              <a href="https://www.styleessentials.in/post/rohit-gandhi-rahul-khanna-noir-botanica-galeries-lafayette" target="_blank" rel="noopener">Style Essentials on the night<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></a>
             </div>
           </div>
           <div class="plates">
@@ -742,9 +747,9 @@ footer a:hover{color:var(--red)}
         <h4>Noir Botanica <em>against red</em></h4>
         <div class="feed">
           <div class="feed-grid">
-            <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/p/Dg-ahaSIKs1/embed/" title="Noir Botanica after hours edit against red on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/p/Dg-ahaSIKs1/" target="_blank" rel="noopener"><span>Noir Botanica · After Hours Edit</span><span>@rohitgandhirahulkhanna ↗</span></a></div>
-            <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/p/DgsRk9VIAbF/embed/" title="Noir Botanica black ensemble against a red wall on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/p/DgsRk9VIAbF/" target="_blank" rel="noopener"><span>Noir Botanica · Red wall</span><span>@rohitgandhirahulkhanna ↗</span></a></div>
-            <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/p/DgaTj3Pkyfl/embed/" title="Noir Corded Jacket with red backdrop on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/p/DgaTj3Pkyfl/" target="_blank" rel="noopener"><span>Noir Corded Jacket</span><span>@rohitgandhirahulkhanna ↗</span></a></div>
+            <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/p/Dg-ahaSIKs1/embed/" title="Noir Botanica after hours edit against red on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/p/Dg-ahaSIKs1/" target="_blank" rel="noopener"><span>Noir Botanica · After Hours Edit</span><span>@rohitgandhirahulkhanna<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></span></a></div>
+            <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/p/DgsRk9VIAbF/embed/" title="Noir Botanica black ensemble against a red wall on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/p/DgsRk9VIAbF/" target="_blank" rel="noopener"><span>Noir Botanica · Red wall</span><span>@rohitgandhirahulkhanna<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></span></a></div>
+            <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/p/DgaTj3Pkyfl/embed/" title="Noir Corded Jacket with red backdrop on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/p/DgaTj3Pkyfl/" target="_blank" rel="noopener"><span>Noir Corded Jacket</span><span>@rohitgandhirahulkhanna<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></span></a></div>
           </div>
           <p class="caption"><b>Collection imagery</b>, @rohitgandhirahulkhanna, December 2026.</p>
         </div>
@@ -812,9 +817,9 @@ footer a:hover{color:var(--red)}
       </div>
       <div class="feed feed-single"><span class="label">Posts from the AMARIS account, @amarisjewelsofficial</span>
         <div class="feed-grid">
-          <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/reel/DembwEqhBiQ/embed/" title="Cause a Scene teaser on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/reel/DembwEqhBiQ/" target="_blank" rel="noopener"><span>Cause a Scene · Teaser</span><span>Instagram ↗</span></a></div>
+          <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/reel/DembwEqhBiQ/embed/" title="Cause a Scene teaser on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/reel/DembwEqhBiQ/" target="_blank" rel="noopener"><span>Cause a Scene · Teaser</span><span>Instagram<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></span></a></div>
         </div>
-        <div class="feed-links"><a href="https://www.instagram.com/reel/DfUdanah1eq/" target="_blank" rel="noopener">The window film ↗</a></div>
+        <div class="feed-links"><a href="https://www.instagram.com/reel/DfUdanah1eq/" target="_blank" rel="noopener">The window film<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></a></div>
       </div>
 
       <div class="sunview">
@@ -837,9 +842,9 @@ footer a:hover{color:var(--red)}
             <p>It ended the way these nights should, with confetti over the finale. After months of close ups, it was good to see the pieces move. Jewellery reads differently when someone is walking in it, and the whole room leans in.</p>
             <div class="what-i-did"><span class="label">My part</span><p>Marketing and PR around the show at AMARIS, looking after the content and coverage that carried the night beyond Ludhiana.</p></div>
             <div class="feed-links">
-              <a href="https://www.facebook.com/reel/2346844086167272/" target="_blank" rel="noopener">The show reel ↗</a>
-              <a href="https://www.facebook.com/AmarisByPrernaRajpal/posts/pfbid03WUPr6aecP3vf5KLLmjTGrENQcG4eH97S13QJGiGkMVVF4GyhBkx6u3ARdNEaiRSl" target="_blank" rel="noopener">AMARIS on the night ↗</a>
-              <a href="https://fdci.org/event/sunview-fashion-fiesta-2-0-fashion-showcase-by-fdci/" target="_blank" rel="noopener">FDCI on Sunview 2.0 ↗</a>
+              <a href="https://www.facebook.com/reel/2346844086167272/" target="_blank" rel="noopener">The show reel<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></a>
+              <a href="https://www.facebook.com/AmarisByPrernaRajpal/posts/pfbid03WUPr6aecP3vf5KLLmjTGrENQcG4eH97S13QJGiGkMVVF4GyhBkx6u3ARdNEaiRSl" target="_blank" rel="noopener">AMARIS on the night<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></a>
+              <a href="https://fdci.org/event/sunview-fashion-fiesta-2-0-fashion-showcase-by-fdci/" target="_blank" rel="noopener">FDCI on Sunview 2.0<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></a>
             </div>
           </div>
         </div>
@@ -876,14 +881,14 @@ footer a:hover{color:var(--red)}
       </div>
       <div class="feed"><span class="label">Posts from the AMARIS account, @amarisjewelsofficial</span>
         <div class="feed-grid">
-          <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/p/Dgr_o3BFPAW/embed/" title="Ananya Panday in the Flex It lariat on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/p/Dgr_o3BFPAW/" target="_blank" rel="noopener"><span>Ananya Panday · Flex It lariat</span><span>Instagram ↗</span></a></div>
-          <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/reel/DhCeiTdRLXt/embed/" title="Janhvi Kapoor in the Diamond Stream Choker on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/reel/DhCeiTdRLXt/" target="_blank" rel="noopener"><span>Janhvi Kapoor · Diamond Stream</span><span>Instagram ↗</span></a></div>
-          <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/reel/DgFm0PihaMH/embed/" title="Rakul Preet Singh's ELLE India cover shoot in AMARIS on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/reel/DgFm0PihaMH/" target="_blank" rel="noopener"><span>Rakul Preet Singh · ELLE cover</span><span>Instagram ↗</span></a></div>
-          <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/p/DgPI7Z9kYjr/embed/" title="Jully Patel in AMARIS Emerald Oasis studs and rings at Vogue Forces of Fashion on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/p/DgPI7Z9kYjr/" target="_blank" rel="noopener"><span>Jully Patel · Vogue Forces of Fashion</span><span>Instagram ↗</span></a></div>
-          <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/p/Dd1gVx7GS6G/embed/" title="Sahher Bambba in AMARIS Flower Power at the Manish Malhotra Mijwan show on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/p/Dd1gVx7GS6G/" target="_blank" rel="noopener"><span>Sahher Bambba · Flower Power at Mijwan</span><span>Instagram ↗</span></a></div>
+          <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/p/Dgr_o3BFPAW/embed/" title="Ananya Panday in the Flex It lariat on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/p/Dgr_o3BFPAW/" target="_blank" rel="noopener"><span>Ananya Panday · Flex It lariat</span><span>Instagram<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></span></a></div>
+          <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/reel/DhCeiTdRLXt/embed/" title="Janhvi Kapoor in the Diamond Stream Choker on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/reel/DhCeiTdRLXt/" target="_blank" rel="noopener"><span>Janhvi Kapoor · Diamond Stream</span><span>Instagram<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></span></a></div>
+          <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/reel/DgFm0PihaMH/embed/" title="Rakul Preet Singh's ELLE India cover shoot in AMARIS on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/reel/DgFm0PihaMH/" target="_blank" rel="noopener"><span>Rakul Preet Singh · ELLE cover</span><span>Instagram<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></span></a></div>
+          <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/p/DgPI7Z9kYjr/embed/" title="Jully Patel in AMARIS Emerald Oasis studs and rings at Vogue Forces of Fashion on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/p/DgPI7Z9kYjr/" target="_blank" rel="noopener"><span>Jully Patel · Vogue Forces of Fashion</span><span>Instagram<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></span></a></div>
+          <div class="embed-card"><div class="frame"><iframe src="https://www.instagram.com/p/Dd1gVx7GS6G/embed/" title="Sahher Bambba in AMARIS Flower Power at the Manish Malhotra Mijwan show on Instagram" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe></div><a href="https://www.instagram.com/p/Dd1gVx7GS6G/" target="_blank" rel="noopener"><span>Sahher Bambba · Flower Power at Mijwan</span><span>Instagram<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></span></a></div>
         </div>
         <div class="feed-links">
-          <a href="https://www.instagram.com/p/Dg-QjQ6kViE/" target="_blank" rel="noopener">TIME100 look ↗</a>
+          <a href="https://www.instagram.com/p/Dg-QjQ6kViE/" target="_blank" rel="noopener">TIME100 look<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></a>
         </div>
       </div>
     </article>
@@ -916,7 +921,7 @@ footer a:hover{color:var(--red)}
 </section>
 
 <section class="closing" id="contact">
-  <span class="ghost" aria-hidden="true">✳</span>
+  <svg class="ghost ghost-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6L4.6 19.4"/></svg>
   <div class="wrap reveal">
     <p class="label">05 · Before you go</p>
     <div class="closing-grid">
@@ -936,10 +941,10 @@ footer a:hover{color:var(--red)}
     </div>
     <div class="contact-block">
       <div><span class="k">Write to me</span><a href="mailto:chansisatakshi14@gmail.com?subject=Hello%20Chansi">chansisatakshi14@gmail.com</a></div>
-      <div><span class="k">Find me</span><a href="https://www.linkedin.com/in/chansisatakshi" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+      <div><span class="k">Find me</span><a href="https://www.linkedin.com/in/chansisatakshi" target="_blank" rel="noopener">LinkedIn<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18L18 6M9.5 6H18v8.5"/></svg></a></div>
       <div><span class="k">Based in</span><p>New Delhi, currently in marketing and PR at AMARIS Jewels.</p></div>
     </div>
-    <p class="signoff">Chansi <span>✳</span></p>
+    <p class="signoff">Chansi <span><svg class="ast-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7"/></svg></span></p>
   </div>
 </section>
 
@@ -1021,7 +1026,7 @@ footer a:hover{color:var(--red)}
   <div class="wrap">
     <span>© 2026 Chansi Satakshi, New Delhi</span>
     <span>PR · Marketing · Celebrity placements</span>
-    <a href="#top">Back to the top ↑</a>
+    <a href="#top">Back to the top<svg class="ext-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/></svg></a>
   </div>
 </footer>
 
